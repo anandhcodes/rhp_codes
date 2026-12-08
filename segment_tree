@@ -1,0 +1,65 @@
+
+import java.io.*;
+import java.util.*;
+
+class Main {
+
+    private static int find(int ql, int qr, int nl, int nr,
+                            int node, int[] arr) {
+
+        // No overlap
+        if (qr < nl || ql > nr)
+            return Integer.MAX_VALUE;
+
+        // Complete overlap
+        if (ql <= nl && nr <= qr)
+            return arr[node];
+
+        int mid = (nl + nr) / 2;
+
+        int left = find(ql, qr, nl, mid, node * 2, arr);
+        int right = find(ql, qr, mid + 1, nr, node * 2 + 1, arr);
+
+        return Math.min(left, right);
+    }
+
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        int n = sc.nextInt();
+        int x = sc.nextInt();
+
+        int newn = 1;
+
+        while (newn < n) {
+            newn *= 2;
+        }
+
+        int[] arr = new int[2 * newn];
+
+        for (int i = newn; i < newn + n; i++) {
+            arr[i] = sc.nextInt();
+        }
+
+        // Build segment tree
+        for (int i = newn - 1; i >= 1; i--) {
+            arr[i] = Math.min(arr[2 * i], arr[2 * i + 1]);
+        }
+
+        // Process queries (1-based input indices)
+        while (x != 0) {
+
+            int ql = sc.nextInt();
+            int qr = sc.nextInt();
+
+            int ans = find(ql, qr, 1, newn, 1, arr);
+
+            System.out.println(ans);
+
+            x--;
+        }
+
+        sc.close();
+    }
+}
