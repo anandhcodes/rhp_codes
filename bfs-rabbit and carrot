@@ -1,0 +1,43 @@
+import java.io.*;
+import java.util.*;
+class Main{
+	public static void main(String[] args){
+		Scanner sc=new Scanner(System.in);
+		int r=sc.nextInt(),c=sc.nextInt();
+		char arr[][]=new char[r][c];
+		boolean[][] vis=new boolean[r][c];
+		Queue<int[]> q=new LinkedList<>();
+		for(int i=0;i<r;i++){
+			for(int j=0;j<c;j++){
+				arr[i][j]=sc.next().charAt(0);
+				if(arr[i][j]=='R'){
+					q.offer(new int[]{i,j,0});
+					vis[i][j]=true;
+				}
+				}
+				}
+				
+	 int diff[][]={{-1,0},{0,-1},{1,0},{0,1},{-1,-1},{-1,1},{1,-1},{1,1}};
+		while(!q.isEmpty()){
+			int[] ar=q.poll();
+			int x=ar[0],y=ar[1],count=ar[2];
+			
+			
+			for(int[] s:diff){
+				int a=x + s[0];
+				int b=y + s[1];
+				if(a>=0 && a<=r-1 &&  b>=0 && b<=c-1  && !vis[a][b])
+			{
+				if(arr[a][b]=='C'){
+				System.out.print(count+1);return;
+				}
+				if(arr[a][b]=='0'){
+				vis[a][b]=true;
+				q.offer(new int[]{a,b,count+1});
+			}
+			}
+		}
+		}
+		System.out.print("-1");
+		}
+		}				
